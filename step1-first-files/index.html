@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Own Margin · Ashika R. Naidu</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--navy:#0D1030;--plum:#3F1535;--wine:#6B2750;--mauve:#B9789A;--blush:#EBD9C6;--ink:#F0E4D8;--dark:#2A1226;--mute:#C9B5C0;--line:rgba(240,228,216,.22);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--ink);font:400 16px/1.7 Montserrat,system-ui,sans-serif}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;margin:0;line-height:1.1}
+a{color:inherit}a:focus-visible,button:focus-visible{outline:2px solid var(--mauve);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+.lbl{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mauve);margin:0 0 18px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:22px 0}
+.logo{font:500 26px "Cormorant Garamond",serif;text-decoration:none;letter-spacing:.06em}
+nav div{display:flex;gap:20px;flex-wrap:wrap}
+nav div a{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+nav div a:hover{color:var(--mauve)}
+.hero{position:relative;background:var(--navy)}
+.hero img{display:block;width:100%;height:auto}
+.ht{position:absolute;right:6%;top:14%;width:42%;text-align:center}
+.ht i{display:block;font:italic 400 clamp(22px,5vw,64px)/1 "Cormorant Garamond",serif}
+.ht b{display:block;font:500 clamp(40px,9.5vw,128px)/.95 "Cormorant Garamond",serif;letter-spacing:-.01em}
+.me{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:end;padding:36px 24px 44px}
+.me h2{font-size:clamp(32px,5vw,52px)}.me p{margin:6px 0 0;color:var(--mute)}
+.me .c{display:flex;gap:10px 26px;flex-wrap:wrap;font-size:14px}.me .c a{color:var(--mute)}.me .c a:hover{color:var(--ink)}
+.about{background:var(--blush);color:var(--dark);padding:80px 0}
+.about .lbl{color:var(--wine)}
+.about h2{font-size:clamp(28px,4.4vw,48px);max-width:24ch;font-style:italic}
+.about p{max-width:56ch;margin:28px 0 0;font-size:16px}
+.exp{background:var(--plum);padding:72px 0}
+.eg{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:30px 26px;margin-top:6px}
+.eg div{border-left:1px solid var(--line);padding:6px 0 6px 20px}
+.eg small{color:var(--mauve);font-weight:600;font-size:13px}
+.eg h3{font-size:25px;margin:4px 0 8px}.eg p{margin:0;font-size:14px;color:var(--mute)}
+.arch{background:var(--wine);padding:72px 0}
+.arch h2{font-size:clamp(38px,6vw,64px)}
+.coll{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px;margin:36px 0 20px}
+.coll h3{font-size:clamp(28px,4vw,40px)}.coll p{margin:4px 0 0;color:var(--mute);max-width:46ch;font-size:14px}
+.arrows{display:flex;gap:10px}
+.arrows button{width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);background:none;color:var(--ink);font-size:20px;cursor:pointer}
+.arrows button:hover{background:var(--ink);color:var(--wine)}
+.rail{position:relative;margin:0 -24px;display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding:64px calc(50% - min(35vw,150px)) 14px;align-items:stretch}
+.fc{flex:0 0 min(70vw,300px);scroll-snap-align:center;background:var(--navy);border:1px solid var(--line);transform:scale(.84);transform-origin:bottom center;transition:transform .35s}.fc.on{transform:scale(1.1)}
+.fc.big{flex-basis:min(82vw,360px)}
+.ph{display:grid;place-items:center;text-align:center;font-size:13px;color:var(--mute);padding:12px;background:linear-gradient(160deg,#4B2A63,#141638)}
+.fc .ph{aspect-ratio:3/4}
+.fb{padding:16px 18px 20px}.fb h3{font-size:28px}.fb small{color:var(--mute)}
+.fb a{display:block;margin-top:10px;padding:9px 0;border-top:1px solid var(--line);text-decoration:none;font-size:14px}
+.fb a:hover{color:var(--mauve)}.fb .soon{display:block;margin-top:10px;padding-top:9px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.cou{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.cou div{border:1px solid var(--line);padding:18px;background:var(--navy)}.cou h3{font-size:24px}.cou small{color:var(--mute)}
+.ct{padding:72px 0 40px}.ct h2{font-size:clamp(34px,5vw,56px);margin-bottom:22px}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 26px;font-size:14px;font-weight:600;text-decoration:none;border:1px solid var(--blush)}
+.btn.f{background:var(--blush);color:var(--dark)}.btn:hover{opacity:.85}
+footer{padding:26px 0 30px;border-top:1px solid var(--line);color:var(--mute);font-size:13px}
+.cover{display:block;position:relative;width:100%;max-width:760px;margin:34px 0 0;padding:0;border:1px solid var(--line);background:var(--navy);color:var(--ink);text-align:left;font:inherit;cursor:pointer;overflow:hidden}
+.cover img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .5s}
+.cover:hover img{transform:scale(1.03)}
+.cv{position:absolute;inset:auto 0 0 0;padding:70px 24px 22px;background:linear-gradient(transparent,rgba(13,16,48,.92))}
+.cv b{display:block;font:400 clamp(30px,5vw,48px)/1.05 "Cormorant Garamond",serif}
+.cv em{display:block;font-style:normal;font-size:14px;color:var(--mute);max-width:46ch;margin-top:6px}
+.cv u{display:inline-block;margin-top:12px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--blush)}
+#panel,#panel2,#panel3,#panel4{margin-top:28px}
+.fc img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}.fc.big img{aspect-ratio:3/4}
+#proj{display:none}
+.vid{aspect-ratio:16/9;background:linear-gradient(160deg,#2B1745,#0A0C25);display:grid;place-items:center;text-align:center;color:var(--mute);font-size:14px;margin-top:8px}
+.vid span{display:block;font-size:44px;color:var(--ink)}
+.pt{padding:44px 0 20px}.pt h1{font-size:clamp(46px,9vw,104px)}
+.pt p.q{font:italic 400 clamp(20px,3vw,30px)/1.3 "Cormorant Garamond",serif;max-width:34ch;margin:18px 0 0;color:var(--blush)}
+.back{display:inline-block;margin:6px 0 0;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:var(--mauve)}
+.st{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:26px;padding:40px 0 70px}
+.st .ph{aspect-ratio:4/3}
+.st h3{font-size:28px;margin-top:12px}.st small{color:var(--mauve);font-weight:600}
+.bar{display:flex;height:16px;margin-top:12px}.bar i{display:block}
+.bl{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:6px}
+@media(max-width:600px){.me{grid-template-columns:1fr}.ht{top:10%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.sp{margin-top:22px}.fc[data-sub]{cursor:pointer}
+.mo{display:block;margin-top:10px;font-style:normal;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mauve)}
+.rail.two{position:relative;margin:0 -24px;display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding:64px calc(50% - min(35vw,150px)) 14px;align-items:stretch}
+.rail.one{position:relative;margin:0 -24px;display:flex;justify-content:center;padding:64px calc(50% - min(35vw,150px)) 14px}
+.rail.one .fc,.rail.two .fc{transform:scale(.84);transform-origin:bottom center;transition:transform .35s;scroll-snap-align:center}
+.rail.one .fc{flex:0 0 min(70vw,300px)}
+.rail.two .fc{flex:0 0 min(70vw,300px);min-width:0}
+.rail.two .fb{padding:16px 18px 20px}.rail.two .fb h3{font-size:28px}
+.fc[data-sub] small{display:block;line-height:1.5;margin-top:4px}
+#tops .coll{margin-top:30px}
+.rail.two.has .fc.on,.rail.one.has .fc.on{transform:scale(1.1)}
+.rail.two.has .fc:not(.on),.rail.one.has .fc:not(.on){transform:scale(.84)}
+.fc img,.fc .ph,.fc.big img,.fc.big .ph{aspect-ratio:3/4;object-fit:cover}
+
+.performance-cards .fc img{aspect-ratio:3/4;object-fit:cover}
+.performance-cards .fb small{display:block;margin-top:5px;letter-spacing:.08em;font-size:11px;font-weight:600;color:var(--mauve)}
+.st.vs{display:block;padding:24px 0 90px}
+.vg{margin:0 0 76px}.vg h3{font-size:clamp(32px,5vw,50px);margin:0 0 18px}
+.vg img,.vg .ph{display:block;width:100%;height:auto;margin:0 0 20px;border:1px solid var(--line)}
+.vg .ph{aspect-ratio:1600/1131}
+.vid.live{aspect-ratio:auto;background:#000;display:block;padding:0;line-height:0}
+.vid.live video{display:block;width:auto;max-width:100%;max-height:82vh;margin:0 auto;background:#000}
+.slw .arrows{display:flex;justify-content:flex-end;gap:10px;margin-bottom:14px}
+.vg .sl{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -24px;padding:0 24px 10px}
+.vg .sl img{flex:0 0 auto;display:block;width:auto;max-width:none;height:min(72vh,640px);margin:0;scroll-snap-align:center}
+
+/* rounded corners */
+.fc{border-radius:22px;overflow:hidden}
+.fc img,.fc .ph{border-radius:0}
+.cou div,.st .ph,.cover,.vid,.vid.live video,.btn{border-radius:18px}
+.cover{overflow:hidden}
+.vg img,.vg .ph,.vg .sl img{border-radius:18px}
+.vid.live{overflow:hidden}
+.bar{border-radius:8px;overflow:hidden}
+
+.endback{display:flex;justify-content:center;padding:10px 0 80px}
+.fback{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:50;display:none;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;background:var(--blush);color:var(--dark);font:600 12px/1 Montserrat,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;box-shadow:0 6px 22px rgba(0,0,0,.35)}
+.fback.show{display:inline-flex}
+
+/* design archive section: cream */
+.arch{background:var(--blush);color:var(--dark)}
+.arch .lbl{color:var(--wine)}
+.arch .coll p{color:#5B4155}
+.arch .arrows button{border-color:var(--dark);color:var(--dark)}
+.arch .arrows button:hover{background:var(--dark);color:var(--blush)}
+.arch .fc,.arch .cou div{color:var(--ink)}
+.arch .fc{border-color:rgba(42,18,38,.25)}
+</style>
+</head>
+<body>
+<div id="home">
+<div class="wrap"><nav><a class="logo" href="#top">AN</a><div><a href="#about">About</a><a href="#expertise">Expertise</a><a href="#archive">Archive</a></div></nav></div>
+<header class="hero" id="top">
+  <img src="images/home/01.jpg" alt="Fashion illustration: a woman in a gown of plum and cream leaves beside a leopard">
+  <div class="ht"><i>My Own</i><b>Margin</b></div>
+</header>
+<div class="wrap me">
+  <div><h2>Ashika R. Naidu</h2><p>Fashion Designer</p></div>
+</div>
+
+<section class="about" id="about"><div class="wrap">
+  <p class="lbl">About</p>
+  <h2>I believe the most beautiful garment is one that feels like you, tells a story, and asks nothing of you but to be lived in.</h2>
+  <p>I see the natural world as a collection of stories waiting to be interpreted — in its patterns, transitions, imperfections and quiet contradictions. These observations, intertwined with the many dimensions of human emotion, form the foundation of my design philosophy. Through form, texture and silhouette, I seek to create garments that go beyond appearance, carrying</p>
+</div></section>
+
+<section class="exp" id="expertise"><div class="wrap">
+  <p class="lbl">Expertise</p>
+  <div class="eg">
+    <div><h3>Research &amp; Direction</h3><p>Transforming research and inspiration into thoughtful design concepts through trend analysis, creative exploration, and visual storytelling.</p></div>
+    <div><h3>Design &amp; Construction</h3><p>Bringing creative visions to life through precise pattern development, garment construction, and an understanding of form and craftsmanship.</p></div>
+    <div><h3>Styling &amp; Art Direction</h3><p>Curating compelling fashion narratives through refined styling, product photography, and aesthetically driven visual compositions.</p></div>
+    <div><h3>Digital Artistry</h3><p>Blending creativity with digital expertise through Adobe Creative Suite, fashion illustration, image editing, and visual presentations.</p></div>
+    <div><h3>Textile &amp; Surface Design</h3><p>Exploring textures, fabric manipulation, and intricate surface embellishments to create distinctive and expressive design details.</p></div>
+  </div>
+</div></section>
+
+<section class="arch" id="archive"><div class="wrap">
+  <p class="lbl">Design archive</p>
+  <h2>Collections</h2>
+  <div id="tops">
+    <div class="coll"><div><p>Swipe sideways, then tap a collection.</p></div><div class="arrows"><button type="button" class="pv" aria-label="Previous">&#8592;</button><button type="button" class="nx" aria-label="Next">&#8594;</button></div></div>
+    <div class="rail" id="trail">
+      <article class="fc" data-sub="panel" role="button" tabindex="0" aria-expanded="false"><img src="images/home/02.jpg" alt="Scissors, zip and hardware laid out on denim"><div class="fb"><h3>Contemporary Fashion</h3><small>Blending modern aesthetics, innovative design, and functionality to create refined, versatile fashion for contemporary lifestyles.</small><em class="mo">Tap to open</em></div></article>
+      <article class="fc" data-sub="panel2" role="button" tabindex="0" aria-expanded="false"><img src="images/home/03.jpg" style="object-position:center 35%" alt="Black corset with chains and layered pearls"><div class="fb"><h3>Couture</h3><small>One-of-a-kind garments, built by hand.</small><em class="mo">Tap to open</em></div></article>
+      <article class="fc" data-sub="panel3" role="button" tabindex="0" aria-expanded="false"><img src="images/home/04.jpg" alt="Performance Clothing"><div class="fb"><h3>Performance Clothing</h3><small>Functional uniforms designed for the work they do.</small><em class="mo">Tap to open</em></div></article>
+    </div>
+  </div>
+  <div id="panel" hidden>
+    <div class="coll"><div><h3>Contemporary Fashion</h3><p>Mens, Womens and Kids</p></div><div class="arrows"><button type="button" class="pv" aria-label="Previous">&#8592;</button><button type="button" class="nx" aria-label="Next">&#8594;</button></div></div>
+    <div class="rail" id="rail">
+      <article class="fc"><img src="images/home/05.jpg" alt="Navy and grey blazers on hangers"><div class="fb"><h3>Mens</h3><a href="#the-quiet-reins">The Quiet Reins</a><a href="#spectral-passage">Spectral Passage</a></div></article>
+      <article class="fc" data-sub="sub1" role="button" tabindex="0" aria-expanded="false"><img src="images/home/06.jpg" alt="Blue denim womenswear design sheets"><div class="fb"><h3>Womens</h3><em class="mo">Tap to open</em></div></article>
+      <article class="fc"><img src="images/home/07.jpg" alt="Kids clothes pegged on a line"><div class="fb"><h3>Kids</h3><a href="#internship">Internship</a></div></article>
+    </div>
+    <div id="sub1" class="sp" hidden>
+      <div class="coll"><div><h3>Womens</h3><p>Indian and Western</p></div><div class="arrows"><button type="button" class="pv" aria-label="Previous">&#8592;</button><button type="button" class="nx" aria-label="Next">&#8594;</button></div></div>
+      <div class="rail">
+        <article class="fc"><img src="images/home/08.jpg" alt="Indigo block-printed fabric drying in the sun"><div class="fb"><h3>Indian</h3><a href="#dharngarbha">Dharngarbha</a><a href="#kurthi">Kurthi</a><a href="#vest-coat">Vest Coat</a></div></article>
+        <article class="fc"><img src="images/home/09.jpg" alt="Blue velvet blazer and trousers with satin details"><div class="fb"><h3>Western</h3><a href="#torn-to-rise">Torn to Rise</a><a href="#blazer">Blazer</a><a href="#jumpsuit">Jumpsuit</a><a href="#summer-dress">Summer Dress</a><a href="#zero-waste">Zero Waste</a></div></article>
+      </div>
+    </div>
+  </div>
+  <div id="panel2" hidden>
+    <div class="coll"><div><h3>Couture</h3><p>Womens and Mens</p></div><div class="arrows"><button type="button" class="pv" aria-label="Previous">&#8592;</button><button type="button" class="nx" aria-label="Next">&#8594;</button></div></div>
+    <div class="rail">
+      <article class="fc" data-sub="sub2" role="button" tabindex="0" aria-expanded="false"><img src="images/home/10.jpg" alt="Hands pinning embroidered fabric on a dress form"><div class="fb"><h3>Womens</h3><em class="mo">Tap to open</em></div></article>
+      <article class="fc"><img src="images/home/11.jpg" alt="Navy jacket with beaded bow collar"><div class="fb"><h3>Mens</h3><a href="#bespoke-men">Bespoke Men</a></div></article>
+    </div>
+    <div id="sub2" class="sp" hidden>
+      <div class="coll"><div><h3>Womens</h3><p>Heritage and Western</p></div><div class="arrows"><button type="button" class="pv" aria-label="Previous">&#8592;</button><button type="button" class="nx" aria-label="Next">&#8594;</button></div></div>
+      <div class="rail">
+        <article class="fc"><img src="images/home/12.jpg" alt="Blue and gold woven fabric"><div class="fb"><h3>Heritage</h3><a href="#maroon-dress">Maroon Dress</a><a href="#cbpd">CBPD</a></div></article>
+        <article class="fc"><img src="images/home/13.jpg" alt="Sparkling gown with sheer overlay"><div class="fb"><h3>Western</h3><a href="#purple-dress">Purple Dress</a><a href="#ball-gown">Ball Gown</a><a href="#flower-draping">Flower Draping</a></div></article>
+      </div>
+    </div>
+  </div>
+  <div id="panel3" hidden>
+    <div class="coll"><div><h3>Performance Clothing</h3><p>Functional Garment</p></div><div class="arrows" style="visibility:hidden"><button type="button" class="pv" aria-label="Previous">&#8592;</button><button type="button" class="nx" aria-label="Next">&#8594;</button></div></div>
+    <div class="rail two performance-cards">
+      <article class="fc" data-project="functional-garment" role="button" tabindex="0">
+        <img src="images/home/14.jpg" alt="Functional garment project">
+        <div class="fb"><h3>Functional Garment</h3><small>BESCOM LINEMAN</small><a href="#functional-garment">Functional Garment</a></div>
+      </article>
+    </div>
+  </div>
+
+  </div>
+</div></section>
+
+</div>
+
+<div id="proj"><div class="wrap">
+  <nav><a class="logo" href="#top">AN</a><div><a href="#archive">Back to archive</a></div></nav>
+  
+  <div class="pt"><h1 id="pt"></h1><p class="q" id="pq"></p></div>
+  <div class="st" id="st"></div>
+  <div class="endback"><a class="btn f" href="#archive">&#8592; Back to design archive</a></div>
+</div>
+<a class="fback" id="fback" href="#archive">&#8592; Back</a></div>
+
+<footer><div class="wrap">© Ashika R. Naidu</div></footer>
+<script>
+var P={"the-quiet-reins":{t:"The Quiet Reins",q:"Where strength meets gentleness and trust becomes the silent language of connection."},
+"spectral-passage":{t:"Spectral Passage",q:"Project tagline goes here."},
+"uniform-design":{t:"Uniform Design",q:"Performance Clothing · Electrical Board Lineman",s:["Overview","Process","Outcome"]},
+"functional-garment":{t:"Functional Garment",q:"Performance Clothing · BESCOM Lineman",s:["Overview","Design Development","Outcome"]},
+"dharngarbha":{t:"Dharngarbha",q:"Contemporary Fashion · Womens · Indian",s:["Overview","Process","Outcome"]},
+"kurthi":{t:"Kurthi",q:"Contemporary Fashion · Womens · Indian",s:["Overview","Process","Outcome"]},
+"vest-coat":{t:"Vest Coat",q:"Contemporary Fashion · Womens · Indian",s:["Overview","Process","Outcome"]},
+"torn-to-rise":{t:"Torn to Rise",q:"Contemporary Fashion · Womens · Western",s:["Overview","Process","Outcome"]},
+"blazer":{t:"Blazer",q:"Contemporary Fashion · Womens · Western",s:["Overview","Process","Outcome"]},
+"jumpsuit":{t:"Jumpsuit",q:"Contemporary Fashion · Womens · Western",s:["Overview","Process","Outcome"]},
+"summer-dress":{t:"Summer Dress",q:"Contemporary Fashion · Womens · Western",s:["Overview","Process","Outcome"]},
+"zero-waste":{t:"Zero Waste",q:"Contemporary Fashion · Womens · Western",s:["Overview","Process","Outcome"]},
+"internship":{t:"Internship",q:"Contemporary Fashion · Kids",s:["Overview","Process","Outcome"]},
+"purple-dress":{t:"Purple Dress",q:"Couture · Womens · Western",s:["Overview","Process","Outcome"]},
+"ball-gown":{t:"Ball Gown",q:"Couture · Womens · Western",s:["Overview","Process","Outcome"]},
+"flower-draping":{t:"Flower Draping",q:"Couture · Womens · Western",s:["Overview","Process","Outcome"]},
+"maroon-dress":{t:"Maroon Dress",q:"Couture · Womens · Heritage",s:["Overview","Process","Outcome"]},
+"cbpd":{t:"CBPD",q:"Couture · Womens · Heritage",s:["Overview","Process","Outcome"]},
+"bespoke-men":{t:"Bespoke Men",q:"Couture · Mens · Bespoke",s:["Overview","Process","Outcome"]}};
+var S=["Brainstorming","Mind Mapping","Concept Note","Theme Board","Mood Board","Colour Board","Silhouette","Look Board","DDS","Final Range","Shoot"];
+var st=document.getElementById("st");
+var QRG=["images/the-quiet-reins/01.jpg", "images/the-quiet-reins/02.jpg", "images/the-quiet-reins/03.jpg", "images/the-quiet-reins/04.jpg", "images/the-quiet-reins/05.jpg", "images/the-quiet-reins/06.jpg", "images/the-quiet-reins/07.jpg", "images/the-quiet-reins/08.jpg", "images/the-quiet-reins/09.jpg", "images/the-quiet-reins/10.jpg", "images/the-quiet-reins/11.jpg", "images/the-quiet-reins/12.jpg", "images/the-quiet-reins/13.jpg", "images/the-quiet-reins/14.jpg", "images/the-quiet-reins/15.jpg", "images/the-quiet-reins/16.jpg", "images/the-quiet-reins/17.jpg", "images/the-quiet-reins/18.jpg"];
+var QRS=["images/the-quiet-reins/19.jpg", "images/the-quiet-reins/20.jpg", "images/the-quiet-reins/21.jpg", "images/the-quiet-reins/22.jpg", "images/the-quiet-reins/23.jpg", "images/the-quiet-reins/24.jpg", "images/the-quiet-reins/25.jpg", "images/the-quiet-reins/26.jpg", "images/the-quiet-reins/27.jpg"];
+P["the-quiet-reins"].v=[{n:"",m:QRG.map(function(u){return{s:u}})},{n:"Shoot",sl:1,m:QRS.map(function(u){return{s:u}})}];
+var SPG=["images/spectral-passage/01.webp", "images/spectral-passage/02.webp", "images/spectral-passage/03.webp", "images/spectral-passage/04.jpg", "images/spectral-passage/05.webp", "images/spectral-passage/06.webp", "images/spectral-passage/07.webp", "images/spectral-passage/08.webp", "images/spectral-passage/09.jpg", "images/spectral-passage/10.webp", "images/spectral-passage/11.webp", "images/spectral-passage/12.webp", "images/spectral-passage/13.webp", "images/spectral-passage/14.jpg", "images/spectral-passage/15.jpg", "images/spectral-passage/16.jpg", "images/spectral-passage/17.jpg", "images/spectral-passage/18.webp", "images/spectral-passage/19.jpg", "images/spectral-passage/20.jpg", "images/spectral-passage/21.jpg", "images/spectral-passage/22.webp", "images/spectral-passage/23.webp", "images/spectral-passage/24.webp", "images/spectral-passage/25.webp", "images/spectral-passage/26.jpg", "images/spectral-passage/27.jpg", "images/spectral-passage/28.webp", "images/spectral-passage/29.webp", "images/spectral-passage/30.webp", "images/spectral-passage/31.webp", "images/spectral-passage/32.jpg", "images/spectral-passage/33.jpg", "images/spectral-passage/34.jpg"];
+var SPS=["images/spectral-passage/35.webp", "images/spectral-passage/36.webp", "images/spectral-passage/37.webp"];
+P["spectral-passage"].v=[{n:"",m:SPG.map(function(u){return{s:u}})},{n:"Shoot",sl:1,m:SPS.map(function(u){return{s:u}})}];
+var FDG=["images/flower-draping/01.webp", "images/flower-draping/02.jpg", "images/flower-draping/03.webp", "images/flower-draping/04.webp", "images/flower-draping/05.webp", "images/flower-draping/06.webp", "images/flower-draping/07.webp", "images/flower-draping/08.webp", "images/flower-draping/09.webp", "images/flower-draping/10.webp", "images/flower-draping/11.webp", "images/flower-draping/12.webp", "images/flower-draping/13.webp", "images/flower-draping/14.webp", "images/flower-draping/15.webp", "images/flower-draping/16.webp", "images/flower-draping/17.webp"];
+var FDS=["images/flower-draping/18.jpg", "images/flower-draping/19.webp", "images/flower-draping/20.jpg", "images/flower-draping/21.webp", "images/flower-draping/22.webp", "images/flower-draping/23.webp", "images/flower-draping/24.webp"];
+P["flower-draping"].v=[{n:"",m:FDG.map(function(u){return{s:u}})},{n:"Shoot",sl:1,m:FDS.map(function(u){return{s:u}})}];
+var BLG=["images/blazer/01.jpg", "images/blazer/02.jpg", "images/blazer/03.jpg", "images/blazer/04.jpg", "images/blazer/05.jpg", "images/blazer/06.jpg", "images/blazer/07.jpg", "images/blazer/08.jpg", "images/blazer/09.jpg", "images/blazer/10.jpg", "images/blazer/11.jpg", "images/blazer/12.jpg", "images/blazer/13.jpg", "images/blazer/14.jpg"];
+var BLS=["images/blazer/15.jpg", "images/blazer/16.jpg", "images/blazer/17.jpg", "images/blazer/18.jpg"];
+P["blazer"].v=[{n:"",m:BLG.map(function(u){return{s:u}})},{n:"Shoot",sl:1,m:BLS.map(function(u){return{s:u}})}];
+var KUG=["images/kurthi/01.jpg", "images/kurthi/02.jpg", "images/kurthi/03.jpg", "images/kurthi/04.jpg", "images/kurthi/05.jpg"];
+var KUS=["images/kurthi/06.jpg", "images/kurthi/07.jpg", "images/kurthi/08.jpg", "images/kurthi/09.jpg", "images/kurthi/10.jpg"];
+P["kurthi"].v=[{n:"",m:KUG.map(function(u){return{s:u}})},{n:"Shoot",sl:1,m:KUS.map(function(u){return{s:u}})}];
+var KIP=["images/internship/01.webp","images/internship/02.webp","images/internship/03.webp","images/internship/04.webp","images/internship/05.webp","images/internship/06.webp","images/internship/07.webp","images/internship/08.webp","images/internship/09.webp","images/internship/10.webp","images/internship/11.webp","images/internship/12.webp","images/internship/13.webp","images/internship/14.webp","images/internship/15.webp","images/internship/16.webp","images/internship/17.webp","images/internship/18.webp","images/internship/19.webp","images/internship/20.webp","images/internship/21.webp","images/internship/22.webp","images/internship/23.webp","images/internship/24.webp","images/internship/25.webp","images/internship/26.webp","images/internship/27.webp","images/internship/28.webp","images/internship/29.webp","images/internship/30.webp","images/internship/31.webp","images/internship/32.webp","images/internship/33.webp","images/internship/34.webp","images/internship/35.webp","images/internship/36.webp","images/internship/37.webp","images/internship/38.webp","images/internship/39.webp","images/internship/40.webp","images/internship/41.webp","images/internship/42.webp","images/internship/43.webp","images/internship/44.webp","images/internship/45.webp","images/internship/46.webp","images/internship/47.webp","images/internship/48.webp","images/internship/49.webp"];
+var KIS=["images/internship/50.webp","images/internship/51.webp","images/internship/52.webp","images/internship/53.webp"];
+P["internship"].v=[{n:"Industry Internship · Landmark Group",m:KIP.map(function(u){return{s:u}})},{n:"Shoot",sl:1,m:KIS.map(function(u){return{s:u}})}];
+var DHG=["images/dharngarbha/01.webp", "images/dharngarbha/02.webp", "images/dharngarbha/03.webp", "images/dharngarbha/04.webp", "images/dharngarbha/05.webp", "images/dharngarbha/06.webp", "images/dharngarbha/07.webp", "images/dharngarbha/08.webp", "images/dharngarbha/09.webp", "images/dharngarbha/10.webp", "images/dharngarbha/11.webp", "images/dharngarbha/12.webp", "images/dharngarbha/13.webp", "images/dharngarbha/14.webp", "images/dharngarbha/15.webp", "images/dharngarbha/16.webp", "images/dharngarbha/17.webp", "images/dharngarbha/18.webp", "images/dharngarbha/19.webp", "images/dharngarbha/20.webp", "images/dharngarbha/21.webp"];
+var DHS=["images/dharngarbha/22.webp", "images/dharngarbha/23.webp", "images/dharngarbha/24.webp", "images/dharngarbha/25.webp", "images/dharngarbha/26.webp", "images/dharngarbha/27.webp", "images/dharngarbha/28.webp"];
+P["dharngarbha"].v=[{n:"",m:DHG.map(function(u){return{s:u}})},{n:"Shoot",sl:1,m:DHS.map(function(u){return{s:u}})}];
+var SDG=["images/summer-dress/01.webp", "images/summer-dress/02.webp", "images/summer-dress/03.webp", "images/summer-dress/04.webp", "images/summer-dress/05.webp", "images/summer-dress/06.webp"];
+var SDS=["images/summer-dress/07.webp", "images/summer-dress/08.webp", "images/summer-dress/09.webp", "images/summer-dress/10.webp"];
+P["summer-dress"].v=[{n:"",m:SDG.map(function(u){return{s:u}})},{n:"Shoot",sl:1,m:SDS.map(function(u){return{s:u}})}];
+var CBG=["images/cbpd/01.webp", "images/cbpd/02.webp", "images/cbpd/03.webp", "images/cbpd/04.webp", "images/cbpd/05.webp", "images/cbpd/06.webp", "images/cbpd/07.webp", "images/cbpd/08.webp", "images/cbpd/09.webp", "images/cbpd/10.webp", "images/cbpd/11.webp", "images/cbpd/12.webp", "images/cbpd/13.webp", "images/cbpd/14.webp", "images/cbpd/15.webp", "images/cbpd/16.webp", "images/cbpd/17.webp", "images/cbpd/18.webp", "images/cbpd/19.webp", "images/cbpd/20.webp"];
+P["cbpd"].v=[{n:"",m:CBG.map(function(u){return{s:u}})}];
+var BSP=["images/bespoke-men/01.webp", "images/bespoke-men/02.webp", "images/bespoke-men/03.webp", "images/bespoke-men/04.webp", "images/bespoke-men/05.webp", "images/bespoke-men/06.webp", "images/bespoke-men/07.webp", "images/bespoke-men/08.webp", "images/bespoke-men/09.webp", "images/bespoke-men/10.webp", "images/bespoke-men/11.webp", "images/bespoke-men/12.webp", "images/bespoke-men/13.webp", "images/bespoke-men/14.webp", "images/bespoke-men/15.webp", "images/bespoke-men/16.webp"];
+P["bespoke-men"].v=[{n:"",m:BSP.map(function(u){return{s:u}})}];
+var BGW=["images/ball-gown/01.webp", "images/ball-gown/02.webp", "images/ball-gown/03.webp", "images/ball-gown/04.webp", "images/ball-gown/05.webp", "images/ball-gown/06.webp", "images/ball-gown/07.webp", "images/ball-gown/08.webp", "images/ball-gown/09.webp"];
+P["ball-gown"].v=[{n:"",m:BGW.map(function(u){return{s:u}})}];
+var ZWP=["images/zero-waste/01.webp", "images/zero-waste/02.webp", "images/zero-waste/03.webp", "images/zero-waste/04.webp", "images/zero-waste/05.webp"];
+P["zero-waste"].v=[{n:"",m:ZWP.map(function(u){return{s:u}})}];
+var PDG=["images/purple-dress/01.webp", "images/purple-dress/02.webp", "images/purple-dress/03.webp", "images/purple-dress/04.webp", "images/purple-dress/05.webp", "images/purple-dress/06.webp", "images/purple-dress/07.webp"];
+var PDS=["images/purple-dress/08.webp", "images/purple-dress/09.webp", "images/purple-dress/10.webp", "images/purple-dress/11.webp"];
+P["purple-dress"].v=[{n:"",m:PDG.map(function(u){return{s:u}})},{n:"Shoot",sl:1,m:PDS.map(function(u){return{s:u}})}];
+var JSG=["images/jumpsuit/01.webp", "images/jumpsuit/02.webp", "images/jumpsuit/03.webp", "images/jumpsuit/04.webp", "images/jumpsuit/05.webp", "images/jumpsuit/06.webp", "images/jumpsuit/07.webp"];
+var JSS=["images/jumpsuit/08.webp", "images/jumpsuit/09.webp", "images/jumpsuit/10.webp", "images/jumpsuit/11.webp", "images/jumpsuit/12.webp", "images/jumpsuit/13.webp"];
+P["jumpsuit"].v=[{n:"",m:JSG.map(function(u){return{s:u}})},{n:"Shoot",sl:1,m:JSS.map(function(u){return{s:u}})}];
+var TRG=["images/torn-to-rise/01.webp", "images/torn-to-rise/02.webp", "images/torn-to-rise/03.webp", "images/torn-to-rise/04.webp", "images/torn-to-rise/05.webp", "images/torn-to-rise/06.webp", "images/torn-to-rise/07.webp", "images/torn-to-rise/08.webp", "images/torn-to-rise/09.webp", "images/torn-to-rise/10.webp", "images/torn-to-rise/11.webp", "images/torn-to-rise/12.webp", "images/torn-to-rise/13.webp", "images/torn-to-rise/14.webp"];
+var TRS=["images/torn-to-rise/15.webp", "images/torn-to-rise/16.webp", "images/torn-to-rise/17.webp", "images/torn-to-rise/18.webp", "images/torn-to-rise/19.webp", "images/torn-to-rise/20.webp"];
+P["torn-to-rise"].v=[{n:"",m:TRG.map(function(u){return{s:u}})},{n:"Shoot",sl:1,m:TRS.map(function(u){return{s:u}})}];
+var MDG=["images/maroon-dress/01.webp", "images/maroon-dress/02.webp", "images/maroon-dress/03.webp", "images/maroon-dress/04.webp", "images/maroon-dress/05.webp", "images/maroon-dress/06.webp", "images/maroon-dress/07.webp"];
+var MDS=["images/maroon-dress/08.webp", "images/maroon-dress/09.webp", "images/maroon-dress/10.webp", "images/maroon-dress/11.webp", "images/maroon-dress/12.webp"];
+P["maroon-dress"].v=[{n:"",m:MDG.map(function(u){return{s:u}})},{n:"Shoot",sl:1,m:MDS.map(function(u){return{s:u}})}];
+function buildV(v){st.className="st vs";st.innerHTML="";v.forEach(function(g){var d=document.createElement("section");d.className="vg";if(g.n){var h=document.createElement("h3");h.textContent=g.n;d.appendChild(h)}if(g.sl){var w=document.createElement("div");w.className="slw";var ar=document.createElement("div");ar.className="arrows";ar.innerHTML='<button type="button" aria-label="Previous">&#8592;</button><button type="button" aria-label="Next">&#8594;</button>';var rl=document.createElement("div");rl.className="sl";g.m.forEach(function(x){var e=document.createElement("img");e.src=x.s;e.alt=g.n;e.loading="lazy";rl.appendChild(e)});ar.firstChild.onclick=function(){rl.scrollBy({left:-rl.clientWidth*.8,behavior:"smooth"})};ar.lastChild.onclick=function(){rl.scrollBy({left:rl.clientWidth*.8,behavior:"smooth"})};w.appendChild(ar);w.appendChild(rl);d.appendChild(w);st.appendChild(d);return}
+g.m.forEach(function(x){var e;if(x.s){e=document.createElement("img");e.src=x.s;e.alt=g.n||"Project slide";e.loading="lazy"}else{e=document.createElement("div");e.className="ph";e.textContent=x.c}d.appendChild(e)});st.appendChild(d)})}
+function build(l){st.className="st";st.innerHTML="";l.forEach(function(n,i){var d=document.createElement("div");var L=String.fromCharCode(65+i);
+d.innerHTML='<div class="ph">Image '+L+'</div><small>'+L+'</small><h3>'+n+'</h3>'+(n==="Colour Board"?'<div class="bar"><i style="flex:20;background:#4A3326"></i><i style="flex:60;background:#E6A8DC"></i><i style="flex:30;background:#C9D2F5"></i></div><div class="bl"><span>20%</span><span>60%</span><span>30%</span></div>':'');st.appendChild(d)})}
+function setVid(p){}
+try{history.scrollRestoration="manual"}catch(e){}
+function goTop(){var d=document.documentElement;d.style.scrollBehavior="auto";function z(){window.scrollTo(0,0);d.scrollTop=0;document.body.scrollTop=0}z();requestAnimationFrame(z);setTimeout(z,60);setTimeout(function(){z();d.style.scrollBehavior=""},350)}
+function route(){var h=location.hash.slice(1),p=P[h],hm=document.getElementById("home"),pj=document.getElementById("proj");
+if(p){setVid(p);if(p.v)buildV(p.v);else build(p.s||S);document.getElementById("pt").textContent=p.t;document.getElementById("pq").textContent=p.q;document.title=p.t+" · Ashika R. Naidu";hm.style.display="none";pj.style.display="block";goTop()}
+else{setVid({});hm.style.display="block";pj.style.display="none";document.title="My Own Margin · Ashika R. Naidu";var e=h&&document.getElementById(h);if(e)e.scrollIntoView();else window.scrollTo(0,0)}}
+window.addEventListener("hashchange",route);route();
+(function(){var fb=document.getElementById("fback");function t(){var on=document.getElementById("proj").style.display==="block"&&window.scrollY>360;fb.classList.toggle("show",on)}window.addEventListener("scroll",t,{passive:true});window.addEventListener("hashchange",t);t()})();
+function wire(pn){var r=pn.querySelector(".rail"),n=r.children.length,ar=pn.querySelector(".arrows");
+if(n<3){r.classList.add(n==1?"one":"two");ar.style.visibility="hidden";return function(){}}
+function mark(){var c=r.getBoundingClientRect(),m=c.left+c.width/2,best=null,bd=1e9;[].forEach.call(r.children,function(k){var q=k.getBoundingClientRect(),d=Math.abs(q.left+q.width/2-m);if(d<bd){bd=d;best=k}k.classList.remove("on")});if(best)best.classList.add("on")}
+function stp(){return r.children[0].offsetWidth+6}
+r.addEventListener("scroll",mark,{passive:true});
+pn.querySelector(".nx").onclick=function(){r.scrollBy({left:stp(),behavior:"smooth"})};
+pn.querySelector(".pv").onclick=function(){r.scrollBy({left:-stp(),behavior:"smooth"})};
+return function(){var k=r.children[Math.floor((n-1)/2)];r.scrollLeft=k.offsetLeft-(r.clientWidth-k.offsetWidth)/2;mark()}}
+var TR=document.getElementById("trail"),rt=wire(document.getElementById("tops"));
+rt();window.addEventListener("load",rt);
+function pick(c){var rl=c.parentNode;if(rl.classList.contains("two")||rl.classList.contains("one")){rl.classList.add("has");[].forEach.call(rl.children,function(k){k.classList.toggle("on",k===c)})}else rl.scrollTo({left:c.offsetLeft-(rl.clientWidth-c.offsetWidth)/2,behavior:"smooth"})}
+document.querySelectorAll(".fc").forEach(function(c){c.addEventListener("click",function(e){if(!e.target.closest("a"))pick(c)})});
+function shut(c){document.getElementById(c.getAttribute("data-sub")).hidden=true;c.setAttribute("aria-expanded","false");var m=c.querySelector(".mo");if(m)m.textContent="Tap to open"}
+document.querySelectorAll(".fc[data-sub]").forEach(function(c){
+var sp=document.getElementById(c.getAttribute("data-sub")),reset=wire(sp),m=c.querySelector(".mo");
+function tg(){var o=sp.hidden;if(o&&c.parentNode===TR)[].forEach.call(TR.children,function(k){if(k!==c)shut(k)});sp.hidden=!o;c.setAttribute("aria-expanded",o);m.textContent=o?"Tap to close":"Tap to open";if(o){reset();sp.scrollIntoView({behavior:"smooth",block:"nearest"})}}
+c.addEventListener("click",function(e){if(e.target.closest("a"))return;tg()});
+c.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();tg()}});
+});
+</script>
+</body>
+</html>
